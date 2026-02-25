@@ -266,6 +266,16 @@ resource "aws_iam_policy" "operational_policy" {
           "sts:GetCallerIdentity"
         ],
         Resource = "*"
+      },
+      
+      # CloudShell
+      {
+        Sid    = "AllowCloudShell",
+        Effect = "Allow",
+        Action = [
+          "cloudshell:*"
+        ],
+        Resource = "*"
       }
     ]
   })

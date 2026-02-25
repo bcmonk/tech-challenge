@@ -103,6 +103,7 @@ terraform output -raw candidate_initial_password
 - Deploy CyberArk SCA (Secure Cloud Access)
 - Deploy CyberArk SIA (Secure Infrastructure Access)
 - Deploy CyberArk SecretsHub
+- **Use AWS CloudShell** for boto3/SDK scripts
 - Create EC2 instances (t3.micro → t3a.large)
 - Create RDS databases (MySQL/PostgreSQL, small instances)
 - Use AWS Secrets Manager
@@ -117,6 +118,28 @@ terraform output -raw candidate_initial_password
 - **us-east-2** (Ohio)
 
 **Note:** Operations in other regions will be denied.
+
+### Using CloudShell for boto3 Scripts
+
+For programmatic access (e.g., SecretsHub integration testing):
+
+1. **Click the CloudShell icon** (>_) in the top navigation bar
+2. **Write your boto3 script:**
+   ```python
+   # create_script.py
+   import boto3
+   
+   client = boto3.client('secretsmanager', region_name='us-east-1')
+   response = client.get_secret_value(SecretId='your-secret-name')
+   print(f"Secret: {response['SecretString']}")
+   ```
+
+3. **Run it:**
+   ```bash
+   python3 create_script.py
+   ```
+
+**No AWS credentials needed** - CloudShell provides them automatically!
 
 ---
 

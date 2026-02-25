@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Major overhaul of IAM policies with critical bug fixes, simplified architecture, and enhanced security controls.
 
 ### Added
+- **CloudShell support** - Candidates can now use AWS CloudShell for boto3/SDK scripts
 - **Region restrictions** - All operations now limited to us-east-1 and us-east-2
 - **Account protection** - Prevents IAM user creation and access key generation
 - **Billing protection** - Blocks access to billing console and cost management
